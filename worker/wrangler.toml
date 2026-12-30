@@ -1,0 +1,15 @@
+name = "godoy-cruz-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+GITHUB_OWNER = "dedalo-integraciones"
+GITHUB_REPO = "godoy-cruz-visitas"
+GITHUB_PATH = "visitas.json"
+GITHUB_BRANCH = "main"
+ALLOWED_ORIGINS = "https://dedalo-integraciones.github.io"
+
+[[kv_namespaces]]
+binding = "RATE"
+id = "b05feb3bbb1b46d4b8772ff0addef241"
