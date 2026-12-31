@@ -1,3 +1,5 @@
+.env
+.env.*
 .dev.vars
 worker/.dev.vars
 worker/node_modules/
