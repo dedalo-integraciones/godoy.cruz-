@@ -1,11 +1,11 @@
 # Dédalo Integraciones - Gestión de Prospectos
 
-Sitio estático de gestión de prospectos para **Godoy Cruz, Mendoza**: directorio de 517 comercios, ruta de visitas en 25 jornadas y panel de evaluación de solo lectura.
+Sitio estático de gestión de prospectos para **Godoy Cruz, Mendoza**: directorio de 517 comercios, ruta de visitas en 25 jornadas y el Panel de Administración de solo lectura.
 
 ## Direcciones
 
 - Sitio: https://dedalo-integraciones.github.io/godoy.cruz-/
-- Panel de evaluación: https://dedalo-integraciones.github.io/godoy.cruz-/panel.html
+- Panel de Administración: https://dedalo-integraciones.github.io/godoy.cruz-/panel.html
 - API (Cloudflare Worker): https://godoy-cruz-api.dedalointegraciones.workers.dev
 - Repositorio privado de visitas: `dedalo-integraciones/godoy-cruz-visitas` (`visitas.json`)
 
@@ -16,7 +16,7 @@ Sitio estático de gestión de prospectos para **Godoy Cruz, Mendoza**: director
 | `index.html` | Portada con accesos al directorio, la ruta y el panel |
 | `Comercios_Godoy_Cruz.html` | Directorio filtrable de los 517 comercios |
 | `Ruta_Godoy_Cruz.html` | Visor de las 25 jornadas, mapa, estados de visita y seguimiento |
-| `panel.html` | Panel de evaluación de solo lectura para administración |
+| `panel.html` | Panel de Administración de solo lectura para administración |
 | `datos-prospectos.json` | Catálogo de comercios que usa el panel |
 | `isotipo-b.webp`, `comercios.svg`, `ruta.svg` | Logo e ilustraciones |
 | `worker/` | Código fuente del Worker de Cloudflare (se despliega aparte con Wrangler) |
@@ -24,7 +24,7 @@ Sitio estático de gestión de prospectos para **Godoy Cruz, Mendoza**: director
 ## Roles y acceso
 
 - **Vendedor**: inicia sesión desde «Ruta de visitas». Puede leer y escribir el seguimiento de visitas. La sesión queda abierta en su dispositivo.
-- **Administrador**: entra desde «Panel de evaluación». Es **solo lectura**: el Worker rechaza cualquier escritura hecha con su sesión.
+- **Administrador**: entra desde «Panel de Administración». Es **solo lectura**: el Worker rechaza cualquier escritura hecha con su sesión.
 - **Sin sesión**: la ruta funciona en modo local (guarda en el dispositivo) y permite descargar un CSV de respaldo.
 
 Las contraseñas no están en este repositorio ni en el HTML. Se guardan como hashes PBKDF2 en los secrets del Worker de Cloudflare (`SELLER_HASH`, `ADMIN_HASH`, `SESSION_SECRET` y `GITHUB_TOKEN`). El token de GitHub del Worker es un token fine-grained con permiso de contenidos solo sobre el repositorio privado de visitas.
